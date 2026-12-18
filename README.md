@@ -1,70 +1,75 @@
-<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=00bfbf&height=120&section=header"/>
-  
-[![Typing SVG](https://readme-typing-svg.herokuapp.com/?color=00bfbf&size=35&center=true&vCenter=true&width=1000&lines=Hello,+my+name+is+Arthur+Fernandes:%29)](https://git.io/typing-svg) 
-
-<div align="center">  
-  <img width="49%" height="195px" src="https://github-readme-stats.vercel.app/api?username=arthurfernandesj&show_icons=true&count_private=true&hide_border=true&title_color=00bfbf&icon_color=00bfbf&text_color=c9d1d9&bg_color=0d1117" alt="Arthur Fernandes github stats" /> 
-  <img width="41%" height="195px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=arthurfernandesj&layout=compact&hide_border=true&title_color=00bfbf&text_color=00bfbf&bg_color=0d1117" />
-</div>
-<br><br>
-
-
-
-
-<div align="center">  
-
-## 🌐 Connect with me:
-
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/arthurfernandesj/)
-[![Linkedin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arthur-fernandes-63671a221/)
-[![Email](https://img.shields.io/badge/-Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:arthurfsjesus@gmail.com)
-
-
-<div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-    <img width="410px" alt="GIF" src="https://media.giphy.com/media/iIqmM5tTjmpOB9mpbn/giphy.gif"/>
+<div align="center">
+  <img src="profile/header.svg" width="100%" alt="Arthur Fernandes — Engenharia de Software" />
+  <br/>
+  <a href="https://www.linkedin.com/in/arthur-fernandes-63671a221/"><img src="https://img.shields.io/badge/LINKEDIN-10263B?style=for-the-badge&logo=linkedin&logoColor=00BFBF" alt="LinkedIn" /></a>
+  <a href="mailto:arthurfsjesus@gmail.com"><img src="https://img.shields.io/badge/EMAIL-10263B?style=for-the-badge&logo=gmail&logoColor=00BFBF" alt="E-mail" /></a>
+  <a href="https://github.com/arthurfernandesj?tab=repositories"><img src="https://img.shields.io/badge/REPOSITÓRIOS-10263B?style=for-the-badge&logo=github&logoColor=00BFBF" alt="Repositórios" /></a>
 </div>
 
-### Main skills:
-<img src="https://img.shields.io/badge/-Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>&nbsp;
-<img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>&nbsp;
-<img src="https://img.shields.io/badge/-PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP"/>&nbsp;
-<img src="https://img.shields.io/badge/-Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js"/>&nbsp;
-<img src="https://img.shields.io/badge/-NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS"/>&nbsp;
-<img src="https://img.shields.io/badge/-React-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React"/>&nbsp;
+## <img src="profile/title-about.svg" width="880" alt="01 / Sobre" />
 
+<p align="center"><img src="profile/about-card.svg" width="100%" alt="Sobre Arthur Fernandes" /></p>
 
-### Tools:
-<img src="https://img.shields.io/badge/-Visual%20Studio-5C2D91?style=for-the-badge&logo=visual-studio&logoColor=white" alt="Visual Studio"/>&nbsp;
-<img src="https://img.shields.io/badge/-Visual%20Studio%20Code-0078D4?style=for-the-badge&logo=visual-studio-code&logoColor=white" alt="Visual Studio Code"/>&nbsp;
-<img src="https://img.shields.io/badge/-Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>&nbsp;
-<img src="https://img.shields.io/badge/-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>&nbsp;
-<img src="https://img.shields.io/badge/-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/>&nbsp;
-<img src="https://img.shields.io/badge/-Microsoft%20Office-D83B01?style=for-the-badge&logo=microsoft-office&logoColor=white" alt="Microsoft Office"/>&nbsp;
+Olá! Sou **Arthur Fernandes**, estudante de Engenharia de Software na Universidade de Brasília (UnB) e desenvolvedor de software. Atualmente, atuo como estagiário no **CENSIPAM**, participando do desenvolvimento e aprimoramento de soluções tecnológicas.
 
-### Other Knowledge:
-<img src="https://img.shields.io/badge/-HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML"/>&nbsp;
-<img src="https://img.shields.io/badge/-CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS"/>&nbsp;
-<img src="https://img.shields.io/badge/-C-A8B9CC?style=for-the-badge&logo=c&logoColor=white" alt="C"/>&nbsp;
-<img src="https://img.shields.io/badge/-Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap"/>&nbsp;
-<img src="https://img.shields.io/badge/-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>&nbsp;
-<img src="https://img.shields.io/badge/-Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma"/>&nbsp;
-<img src="https://img.shields.io/badge/-Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/> 
+Tenho experiência com desenvolvimento de aplicações web, APIs, integração de sistemas e bancos de dados. Também tenho interesse em engenharia de software, sistemas geoespaciais e desenvolvimento Full Stack.
 
-### Studying in this moment:
-<img src="https://img.shields.io/badge/-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"/> 
-<img src="https://img.shields.io/badge/-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/> 
+## <img src="profile/title-wins.svg" width="880" alt="02 / Experiência e formação" />
+
+<p align="center"><img src="profile/achievements.svg" width="100%" alt="Experiência no CENSIPAM e formação na UnB" /></p>
+
+## <img src="profile/title-projects.svg" width="880" alt="03 / Projetos" />
+
+<p align="center">
+  <a href="https://github.com/arthurfernandesj/2024-2-Lumina"><img src="profile/project-lumina.svg" width="49%" alt="Projeto Lumina" /></a>
+  <a href="https://github.com/arthurfernandesj/Aplicativo_IMC"><img src="profile/project-imc.svg" width="49%" alt="Aplicativo IMC" /></a>
+  <a href="https://github.com/arthurfernandesj/2025.2-Grupo04"><img src="profile/project-requisitos.svg" width="49%" alt="Engenharia de Requisitos" /></a>
+  <img src="profile/project-sipam-qbrn.svg" width="49%" alt="SIPAM QBRN — projeto profissional restrito" />
+</p>
+
+<sub>O projeto SIPAM/QBRN é apresentado apenas em nível descritivo, sem link ou informações operacionais, por ser uma experiência profissional com acesso restrito.</sub>
+
+## <img src="profile/title-building.svg" width="880" alt="04 / Em desenvolvimento" />
+
+<p align="center">Novos projetos e estudos serão adicionados conforme forem publicados.</p>
+
+## <img src="profile/title-stack.svg" width="880" alt="05 / Tecnologias" />
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,js,ts,php,c,html,css,react,nextjs,nestjs,angular,laravel,nodejs,tailwind,postgres,mysql,sqlite,prisma,docker,git,github,linux,vscode&theme=dark&perline=8" alt="Tecnologias" />
+</p>
+
+◆ **LINGUAGENS**  
+`Python` `JavaScript` `TypeScript` `PHP` `C` `SQL`
+
+◆ **FRONTEND E WEB**  
+`React` `Next.js` `Angular` `HTML5` `CSS3` `Tailwind CSS`
+
+◆ **BACKEND E APIs**  
+`Node.js` `NestJS` `Laravel` `APIs REST`
+
+◆ **BANCO DE DADOS E GEOESPACIAL**  
+`PostgreSQL` `PostGIS` `MySQL` `SQLite` `QGIS` `GeoServer`
+
+◆ **FERRAMENTAS**  
+`Git` `GitHub` `Docker` `Linux` `VS Code`
+
+## <img src="profile/title-stats.svg" width="880" alt="06 / Atividade" />
+
+<p align="center"><img src="profile/stats.svg" width="100%" alt="Estatísticas públicas do GitHub" /></p>
+<p align="center"><img src="profile/langs.svg" width="100%" alt="Linguagens dos repositórios" /></p>
+<p align="center"><img src="profile/heatmap.svg" width="100%" alt="Contribuições no GitHub" /></p>
+<p align="center"><img src="profile/heatmap-3d.svg" width="100%" alt="Resumo de contribuições" /></p>
+
+> Para atualizar os cards de estatísticas, consulte `LEIA-ME.txt`. Os cards iniciais são modelos visuais e não inventam números de contribuições ou linguagens.
+
+## <img src="profile/title-contact.svg" width="880" alt="07 / Contato" />
 
 <div align="center">
-<br><p align="centre"><b>Visitors Count</b></p>  
-<p align="center"><img align="center" src="https://profile-counter.glitch.me/{arthurfernandesj}/count.svg" /></p> 
-<br></div>
+  <p><em>Aberto a conexões, oportunidades e conversas sobre tecnologia e desenvolvimento de software.</em></p>
+  <a href="https://www.linkedin.com/in/arthur-fernandes-63671a221/">LinkedIn</a> ·
+  <a href="mailto:arthurfsjesus@gmail.com">E-mail</a> ·
+  <a href="https://github.com/arthurfernandesj?tab=repositories">Repositórios</a>
+  <br/><br/>
+  <img src="profile/footer.svg" width="100%" alt="Obrigado pela visita" />
 </div>
-
-## ⚡ Status
-
-![](http://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=arthurfernandesj&theme=algolia)
-![](http://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=arthurfernandesj&theme=algolia)
-![](http://github-profile-summary-cards.vercel.app/api/cards/stats?username=arthurfernandesj&theme=algolia)
-![](http://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=arthurfernandesj&theme=algolia&utcOffset=8)
-
-<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=00bfbf&height=120&section=footer"/>
