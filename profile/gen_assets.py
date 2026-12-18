@@ -1,61 +1,305 @@
+"""Gera os SVGs estáticos do perfil (banner, títulos, cards).
+
+Uso: python profile/gen_assets.py   (gera tudo dentro de profile/)
+"""
 from pathlib import Path
-from html import escape
+
+from theme import (BG, BORDER, CYAN, GOLD, GREEN, MONO, MUTED, ORANGE, PANEL, PANEL2, PINK, SANS,
+                   SILVER, TEXT, VIOLET, VIOLET2, chips, corners, esc, svg, text)
 
 OUT = Path(__file__).parent
-BG, PANEL, BORDER = '#081827', '#10263B', '#21445D'
-CYAN, BLUE, TEXT, MUTED = '#00BFBF', '#168AAD', '#EAF4F8', '#9CB4C4'
 
-
-def svg(w, h, body, title=''):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{escape(title)}</title>{body}</svg>'''
-
-def txt(x,y,s,size=16,color=TEXT,weight=400,anchor='start',family='Arial, sans-serif'):
-    return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}">{escape(s)}</text>'
-
-def panel(w,h):
-    return f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="18" fill="{PANEL}" stroke="{BORDER}" stroke-width="2"/>'
 
 def save(name, content):
-    (OUT/name).write_text(content, encoding='utf-8')
+    (OUT / name).write_text(content, encoding="utf-8")
 
-# Header
-body = f'''<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{BG}"/><stop offset=".58" stop-color="#0B3855"/><stop offset="1" stop-color="{BLUE}"/></linearGradient><radialGradient id="r"><stop stop-color="{CYAN}" stop-opacity=".28"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="330" rx="22" fill="url(#g)"/><circle cx="1030" cy="70" r="300" fill="url(#r)"/><path d="M0 270 Q280 210 520 275 T1200 230 V330 H0Z" fill="#00BFBF" opacity=".09"/><path d="M0 290 Q300 240 560 295 T1200 260" fill="none" stroke="{CYAN}" stroke-opacity=".35" stroke-width="2"/>{txt(70,115,'ARTHUR FERNANDES',43,TEXT,800)}{txt(73,158,'ENGENHARIA DE SOFTWARE  /  DESENVOLVEDOR',18,CYAN,700)}{txt(73,211,'Universidade de Brasília  •  CENSIPAM',20,TEXT,500)}{txt(73,250,'Desenvolvimento web, APIs e soluções geoespaciais',16,MUTED,400)}<rect x="73" y="275" width="92" height="5" rx="3" fill="{CYAN}"/>'''
-save('header.svg', svg(1200,330,body,'Arthur Fernandes — Engenharia de Software'))
 
-body = f'''<defs><linearGradient id="f" x1="0" x2="1"><stop stop-color="{BLUE}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs><rect width="1200" height="100" rx="18" fill="{BG}"/><path d="M0 2 H1200" stroke="url(#f)" stroke-width="3"/>{txt(600,48,'OBRIGADO PELA VISITA',16,TEXT,700,'middle')}{txt(600,73,'ARTHUR FERNANDES  •  GITHUB',11,MUTED,500,'middle')}'''
-save('footer.svg',svg(1200,100,body,'Obrigado pela visita'))
+# ----------------------------------------------------------------- header
+def header():
+    W, H = 1200, 360
+    phrases = [
+        "desenvolvendo soluções web e sistemas geoespaciais",
+        "construindo aplicações com Laravel e Python",
+        "integrando APIs e bancos de dados",
+        "estudando arquitetura e engenharia de software",
+    ]
+    # cada frase: digita (1.2s), fica, apaga — ciclo total
+    slot, total = 3.5, 3.5 * len(phrases)
+    typer = []
+    for i, p in enumerate(phrases):
+        a = i * slot / total
+        b = (i * slot + 1.3) / total
+        c = (i * slot + slot - 0.35) / total
+        d = (i * slot + slot) / total
+        wfull = len(p) * 11.3 + 4
+        kt = sorted({0.0, a, b, c, d, 1.0})
+        vals = []
+        for k in kt:
+            if k < a or k >= d:
+                vals.append(0)
+            elif k < b:
+                vals.append(0 if k == a else wfull)
+            elif k <= c:
+                vals.append(wfull)
+            else:
+                vals.append(0)
+        typer.append(
+            f'<clipPath id="ty{i}"><rect x="96" y="226" height="34" width="0">'
+            f'<animate attributeName="width" dur="{total}s" repeatCount="indefinite" calcMode="linear" '
+            f'keyTimes="{";".join(f"{k:.4f}" for k in kt)}" values="{";".join(str(round(v, 1)) for v in vals)}"/>'
+            f"</rect></clipPath>"
+        )
+    typer_txt = "".join(
+        f'<g clip-path="url(#ty{i})">'
+        + text(96, 250, p, 19, TEXT, MONO)
+        + "</g>"
+        for i, p in enumerate(phrases)
+    )
 
-# Section title assets
-sections = [('title-about.svg','01 / SOBRE'),('title-wins.svg','02 / EXPERIÊNCIA'),('title-projects.svg','03 / PROJETOS'),('title-building.svg','04 / EM DESENVOLVIMENTO'),('title-stack.svg','05 / TECNOLOGIAS'),('title-stats.svg','06 / ATIVIDADE'),('title-contact.svg','07 / CONTATO')]
-for fn,label in sections:
-    b = f'<rect x="0" y="8" width="7" height="34" rx="3" fill="{CYAN}"/>{txt(24,33,label,22,TEXT,700)}<path d="M260 25 H1180" stroke="{BORDER}" stroke-width="2"/>'
-    save(fn,svg(1200,52,b,label))
+    code = [
+        ("const", " arthur", " = {", None),
+        ("  local", ": ", '"Brasília, DF"', ","),
+        ("  estudo", ": ", '"Engenharia de Software · UnB"', ","),
+        ("  trabalho", ": ", '"Estagiário de Software · CENSIPAM"', ","),
+        ("  foco", ": ", '["web", "backend", "geoespacial"]', ","),
+        ("  universidade", ": ", '"Universidade de Brasília"', ","),
+        ("}", "", "", None),
+    ]
+    lines = []
+    for i, (k, sep, v, end) in enumerate(code):
+        y = 128 + i * 25
+        delay = 0.6 + i * 0.22
+        if i == 0:
+            spans = (f'<tspan fill="{PINK}">const</tspan><tspan fill="{TEXT}"> pedro</tspan>'
+                     f'<tspan fill="{MUTED}"> = {{</tspan>')
+        elif k == "}":
+            spans = f'<tspan fill="{MUTED}">}}</tspan>'
+        else:
+            spans = (f'<tspan fill="{CYAN}">{esc(k)}</tspan><tspan fill="{MUTED}">{esc(sep)}</tspan>'
+                     f'<tspan fill="{GREEN}">{esc(v)}</tspan><tspan fill="{MUTED}">{esc(end or "")}</tspan>')
+        lines.append(
+            f'<text x="742" y="{y}" font-family="{MONO}" font-size="13.5" opacity="0" xml:space="preserve">{spans}'
+            f'<animate attributeName="opacity" from="0" to="1" dur=".35s" begin="{delay:.2f}s" fill="freeze"/></text>'
+            f'<text x="722" y="{y}" font-family="{MONO}" font-size="12" fill="#3b4058" text-anchor="end">{i+1}</text>'
+        )
 
-# About card
-b = panel(1200,190)+f'<circle cx="75" cy="72" r="27" fill="{CYAN}" fill-opacity=".15" stroke="{CYAN}"/>{txt(75,80,"AF",20,CYAN,700,"middle")}{txt(125,58,"ESTUDANTE DE ENGENHARIA DE SOFTWARE · UnB",20,TEXT,700)}{txt(125,91,"Estagiário em Engenharia de Software · CENSIPAM",16,CYAN,600)}{txt(35,137,"Desenvolvimento Full Stack, aplicações web, APIs, bancos de dados e",15,MUTED)}{txt(35,163,"soluções geoespaciais. Interesse em construir software útil e bem estruturado.",15,MUTED)}'
-save('about-card.svg',svg(1200,190,b,'Sobre Arthur Fernandes'))
+    body = f"""
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" fill="{VIOLET}" fill-opacity=".10"/>
+  </pattern>
+  <radialGradient id="g1" cx=".16" cy=".2" r=".55"><stop offset="0" stop-color="{VIOLET2}" stop-opacity=".30"/><stop offset="1" stop-color="{VIOLET2}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2" cx=".85" cy=".9" r=".5"><stop offset="0" stop-color="{CYAN}" stop-opacity=".16"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="{VIOLET}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient>
+  <clipPath id="rv"><rect x="0" y="0" width="0" height="{H}"><animate attributeName="width" from="0" to="700" dur="1.3s" begin=".15s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect></clipPath>
+  <style>@keyframes bl{{50%{{opacity:0}}}} .cur{{animation:bl 1s steps(1) infinite}}</style>
+  {''.join(typer)}
+</defs>
+<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>
+<rect width="{W}" height="{H}" rx="14" fill="url(#dots)"/>
+<rect width="{W}" height="{H}" rx="14" fill="url(#g1)"/>
+<rect width="{W}" height="{H}" rx="14" fill="url(#g2)"/>
+<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="14" fill="none" stroke="{BORDER}"/>
 
-# Experience / achievements card without unverified awards
-b = panel(1200,150)+f'{txt(34,48,"EXPERIÊNCIA PROFISSIONAL",13,CYAN,700)}{txt(34,82,"CENSIPAM",22,TEXT,700)}{txt(34,108,"Estágio em Engenharia de Software",15,MUTED)}<path d="M590 35 V118" stroke="{BORDER}"/>{txt(630,48,"FORMAÇÃO",13,CYAN,700)}{txt(630,82,"Universidade de Brasília",22,TEXT,700)}{txt(630,108,"Bacharelado em Engenharia de Software",15,MUTED)}'
-save('achievements.svg',svg(1200,150,b,'Experiência e formação'))
+<circle cx="66" cy="52" r="4.5" fill="{GREEN}"><animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/></circle>
+{text(80, 57, "~/arthurfernandesj  ·  online  ·  Brasília, DF", 12.5, MUTED, MONO, 400, "start", 'letter-spacing="1.5"')}
 
-projects = {
- 'project-sipam-qbrn':('SIPAM / QBRN','Sistema geoespacial para apoio à resposta a emergências DQBRN','PHP  •  Laravel  •  Python  •  PostGIS','PROJETO PROFISSIONAL · ACESSO RESTRITO'),
- 'project-lumina':('LUMINA','Análise de sentimentos relacionados à plataforma Brasil Participativo','Python  •  Análise de dados','PROJETO ACADÊMICO'),
- 'project-imc':('APLICATIVO IMC','Aplicação mobile para cálculo do Índice de Massa Corporal','React Native  •  JavaScript','PROJETO PESSOAL / ACADÊMICO'),
- 'project-requisitos':('ENGENHARIA DE REQUISITOS','Projeto acadêmico de levantamento e documentação de requisitos','Engenharia de Software  •  Documentação','PROJETO ACADÊMICO')
-}
-for name,(title,desc,tags,kind) in projects.items():
-    b = panel(580,210)+f'<rect x="22" y="22" width="5" height="166" rx="2" fill="{CYAN}"/>{txt(48,58,title,19,TEXT,700)}{txt(48,96,desc[:57],13,MUTED)}{txt(48,117,desc[57:],13,MUTED)}<rect x="48" y="139" width="490" height="28" rx="8" fill="{BG}" stroke="{BORDER}"/>{txt(62,158,tags,11,CYAN,600)}{txt(48,192,kind,10,MUTED,600)}'
-    save(name+'.svg',svg(580,210,b,title))
+<g clip-path="url(#rv)">
+{text(58, 150, "Arthur Fernandes", 86, "url(#name)", SANS, 800, "start", 'letter-spacing="-2"')}
+</g>
+<rect x="62" y="170" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="120" dur=".9s" begin=".9s" fill="freeze"/></rect>
+<rect x="188" y="170" width="0" height="4" rx="2" fill="{CYAN}"><animate attributeName="width" from="0" to="36" dur=".6s" begin="1.3s" fill="freeze"/></rect>
+{text(62, 206, "ENGENHARIA DE SOFTWARE · UnB   /   DEV DE SOFTWARE · CENSIPAM", 14, VIOLET, MONO, 600, "start", 'letter-spacing="2.5"')}
 
-# Branded static cards for data visualizations; gen_stats.py refreshes available profile/repo metrics.
-for fn,title,sub in [
- ('stats.svg','ESTATÍSTICAS DO GITHUB','Resumo público do perfil e dos repositórios'),
- ('langs.svg','LINGUAGENS DOS REPOSITÓRIOS','Distribuição calculada a partir das linguagens dos repositórios públicos'),
- ('heatmap.svg','CONTRIBUIÇÕES','Atividade de contribuições do perfil no GitHub'),
- ('heatmap-3d.svg','CONTRIBUIÇÕES · VISÃO 3D','Visualização complementar da atividade')]:
-    b = panel(1200,170)+txt(34,58,title,17,CYAN,700)+txt(34,92,sub,15,TEXT)+txt(34,132,'Execute profile/gen_stats.py com GH_TOKEN para atualizar os dados disponíveis.',12,MUTED)
-    save(fn,svg(1200,170,b,title))
+{text(64, 250, "›", 22, GREEN, MONO, 700)}
+{typer_txt}
+<g transform="translate(64 290)">
+  {text(0, 0, "WEB · BACKEND · BANCO DE DADOS · GEOESPACIAL", 12, MUTED, MONO, 400, "start", 'letter-spacing="2.5"')}
+</g>
 
-print('SVG assets generated in', OUT)
+<g>
+  <rect x="690" y="70" width="456" height="224" rx="12" fill="{PANEL}" stroke="{BORDER}"/>
+  <path d="M690 82 a12 12 0 0 1 12 -12 h432 a12 12 0 0 1 12 12 v18 h-456z" fill="{PANEL2}"/>
+  <circle cx="710" cy="86" r="5.5" fill="#ff5f57"/><circle cx="728" cy="86" r="5.5" fill="#febc2e"/><circle cx="746" cy="86" r="5.5" fill="#28c840"/>
+  {text(918, 90, "arthur.ts", 12, MUTED, MONO, 400, "middle")}
+  {''.join(lines)}
+  <rect x="756" y="{128 + 6*25 - 13}" width="9" height="16" fill="{VIOLET}" class="cur" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".1s" begin="2.2s" fill="freeze"/></rect>
+</g>
+"""
+    save("header.svg", svg(W, H, body, "Arthur Fernandes — Engenharia de Software na UnB e estagiário no CENSIPAM"))
+
+
+# ----------------------------------------------------------------- titles
+def title(slug, num, cmd, tag):
+    W, H = 880, 50
+    body = f"""
+<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="10" fill="{PANEL}" stroke="{BORDER}"/>
+<rect x="0" y="12" width="4" height="26" rx="2" fill="{VIOLET}"/>
+{text(22, 31, num, 13, VIOLET, MONO, 700)}
+<text x="52" y="31" font-family="{MONO}" font-size="15"><tspan fill="{GREEN}">pedro@github</tspan><tspan fill="{MUTED}">:</tspan><tspan fill="{CYAN}">~</tspan><tspan fill="{MUTED}">$ </tspan><tspan fill="{TEXT}" font-weight="700">{esc(cmd)}</tspan></text>
+<rect x="{52 + (len("pedro@github:~$ ") + len(cmd)) * 9.05 + 4}" y="18" width="9" height="17" fill="{VIOLET}"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></rect>
+{text(W - 22, 30, tag, 11, MUTED, MONO, 400, "end", 'letter-spacing="2"')}
+"""
+    save(f"title-{slug}.svg", svg(W, H, body, f"{num} / {cmd}"))
+
+
+# ----------------------------------------------------------------- about
+def about():
+    W, H = 880, 330
+    para = [
+        "Estudante de Engenharia de Software na Universidade de Brasília e estagiário",
+        "em Engenharia de Software no CENSIPAM. Participo do desenvolvimento de soluções",
+        "web e geoespaciais, integrando aplicações, APIs e bancos de dados.",
+    ]
+    rows = [
+        ("AGORA", "Estagiário de Engenharia de Software · CENSIPAM", CYAN),
+        ("ESTUDO", "Engenharia de Software · Universidade de Brasília", VIOLET),
+        ("DESENVOLVENDO", "Soluções web, APIs e sistemas geoespaciais", GREEN),
+        ("FOCO", "Backend, bancos de dados e engenharia de software", PINK),
+        ("TECNOLOGIAS", "PHP · Laravel · Python · JavaScript · PostgreSQL", ORANGE),
+    ]
+    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+           corners(W, H)]
+    out.append(f"""<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" stop-opacity="0"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".08"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect x="0" y="-70" width="{W}" height="70" fill="url(#sc)"><animateTransform attributeName="transform" type="translate" values="0 0;0 {H+70}" dur="7s" repeatCount="indefinite"/></rect></g>""")
+    for i, l in enumerate(para):
+        out.append(text(40, 52 + i * 28, l, 18, TEXT))
+    out.append(f'<line x1="40" y1="134" x2="{W-40}" y2="134" stroke="{BORDER}"/>'
+               f'<rect x="40" y="132" width="0" height="4" rx="2" fill="{VIOLET}"><animate attributeName="width" from="0" to="56" dur="1s" begin=".3s" fill="freeze"/></rect>')
+    for i, (k, v, c) in enumerate(rows):
+        y = 172 + i * 32
+        d = 0.4 + i * 0.15
+        out.append(
+            f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="{d:.2f}s" fill="freeze"/>'
+            f'<rect x="42" y="{y-10}" width="8" height="8" fill="{c}" transform="rotate(45 46 {y-6})"/>'
+            + text(64, y - 1, k, 12, c, MONO, 700, "start", 'letter-spacing="2"')
+            + text(200, y, v, 16, TEXT)
+            + "</g>"
+        )
+    save("about-card.svg", svg(W, H, "\n".join(out), "Sobre Arthur Fernandes"))
+
+
+# ----------------------------------------------------------------- achievements
+def achievements():
+    W, H = 880, 190
+    cards = [
+        ("UnB", "FORMAÇÃO", "Engenharia de Software", "2022 · atual", "Graduação em andamento na Universidade de Brasília", GOLD),
+        ("DEV", "EXPERIÊNCIA", "CENSIPAM", "Dezembro · 2025 — atual", "Desenvolvimento e manutenção de soluções tecnológicas", SILVER),
+        ("</>", "PROJETOS", "Experiência prática", "Acadêmicos e profissionais", "Aplicações web, APIs e sistemas geoespaciais", CYAN),
+    ]
+    cw, gap = 280, 20
+    out = []
+    for i, (big, small, t1, t2, t3, c) in enumerate(cards):
+        x = i * (cw + gap)
+        d = 0.2 + i * 0.2
+        out.append(f"""<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".5s" begin="{d:.1f}s" fill="freeze"/>
+<animateTransform attributeName="transform" type="translate" from="0 12" to="0 0" dur=".5s" begin="{d:.1f}s" fill="freeze"/>
+<rect x="{x+.5}" y=".5" width="{cw-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>
+<rect x="{x}" y="0" width="{cw}" height="4" rx="2" fill="{c}"/>
+<circle cx="{x+52}" cy="62" r="30" fill="{c}" fill-opacity=".12" stroke="{c}" stroke-opacity=".6" stroke-width="2"/>
+<circle cx="{x+52}" cy="62" r="36" fill="none" stroke="{c}" stroke-opacity=".25" stroke-dasharray="3 5"><animateTransform attributeName="transform" type="rotate" from="0 {x+52} 62" to="360 {x+52} 62" dur="14s" repeatCount="indefinite"/></circle>
+{text(x+52, 71 if len(big) < 3 else 68, big, 24 if len(big) < 3 else 17, c, SANS, 800, "middle")}
+{text(x+100, 54, small, 11, c, MONO, 700, "start", 'letter-spacing="2.5"')}
+{text(x+100, 78, t1 if len(t1) < 22 else t1, 17 if len(t1) < 22 else 15, TEXT, SANS, 700)}
+{text(x+24, 124, t2, 12.5, MUTED, MONO)}
+{''.join(text(x+24, 152 + j*19, ln, 13.5, TEXT) for j, ln in enumerate(wrap(t3, 33)))}
+</g>""")
+    save("achievements.svg", svg(W, H, "\n".join(out), "Formação em Engenharia de Software, experiência no CENSIPAM e projetos de desenvolvimento"))
+
+
+# ----------------------------------------------------------------- project cards
+def wrap(s, n):
+    words, lines, cur = s.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > n:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    lines.append(cur)
+    return lines
+
+
+def project(slug, kicker, name, desc, stack, color, status, badge=None, small=False):
+    W = 430
+    H = 186 if small else 230
+    lines = wrap(desc, 50)[: (2 if small else 4)]
+    st_color = {"PÚBLICO": GREEN, "EM CONSTRUÇÃO": ORANGE, "PRIVADO": MUTED}.get(status, MUTED)
+    stw = len(status) * 7.2 + 26
+    out = [f"""<defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="{color}" stop-opacity="0"/><stop offset=".5" stop-color="{color}"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath>
+<radialGradient id="gl" cx="1" cy="0" r=".9"><stop offset="0" stop-color="{color}" stop-opacity=".16"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient></defs>
+<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>
+<rect width="{W}" height="{H}" rx="12" fill="url(#gl)"/>
+<g clip-path="url(#c)"><rect x="-160" y="0" width="160" height="3" fill="url(#t)"><animate attributeName="x" values="-160;{W};{W}" keyTimes="0;.6;1" dur="4s" repeatCount="indefinite"/></rect></g>
+{text(24, 36, kicker, 11, color, MONO, 700, "start", 'letter-spacing="2.5"')}
+{text(24, 70, name, 25, TEXT, SANS, 800)}
+<rect x="{W-24-stw}" y="20" width="{stw}" height="22" rx="11" fill="{st_color}" fill-opacity=".12" stroke="{st_color}" stroke-opacity=".5"/>
+<circle cx="{W-24-stw+12}" cy="31" r="3.5" fill="{st_color}"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+{text(W-24-stw/2+6, 35, status, 10.5, st_color, MONO, 700, "middle", 'letter-spacing="1"')}"""]
+    if badge:
+        bx = 24 + len(name) * 14.2 + 14
+        out.append(f'<g transform="translate({bx:.0f} 52)"><rect width="112" height="24" rx="12" fill="{GOLD}" fill-opacity=".10" stroke="{SILVER}" stroke-opacity=".7"/>'
+                   f'<circle cx="16" cy="12" r="7" fill="{SILVER}"/>' + text(16, 16, "2", 10, BG, SANS, 800, "middle")
+                   + text(30, 16.5, badge, 10.5, SILVER, MONO, 700, "start", 'letter-spacing="1"') + "</g>")
+    for i, l in enumerate(lines):
+        out.append(text(24, 100 + i * 22, l, 14.5, "#b9bccb"))
+    out.append(chips(24, H - 44, stack, color, 7, 11))
+    save(f"project-{slug}.svg", svg(W, H, "\n".join(out), f"{name}: {desc}"))
+
+
+PUBLIC = [
+    ("lumina", "DADOS · ANÁLISE DE SENTIMENTOS", "Lumina",
+     "Projeto acadêmico de análise de sentimentos relacionados à plataforma Brasil Participativo.",
+     ["Python", "Dados", "Machine Learning"], VIOLET, "PÚBLICO", None),
+    ("imc", "MOBILE · APLICAÇÃO", "Aplicativo IMC",
+     "Aplicativo mobile desenvolvido para cálculo do Índice de Massa Corporal.",
+     ["React Native", "JavaScript"], CYAN, "PÚBLICO", None),
+    ("requisitos", "ENGENHARIA DE SOFTWARE", "Engenharia de Requisitos",
+     "Projeto acadêmico envolvendo levantamento, organização e documentação de requisitos de software.",
+     ["Requisitos", "Documentação", "Software"], GREEN, "PÚBLICO", None),
+    ("sipam-qbrn", "GEOESPACIAL · PROFISSIONAL", "SIPAM / QBRN",
+     "Sistema geoespacial de apoio à análise e resposta a emergências DQBRN. Projeto profissional de acesso restrito.",
+     ["Laravel", "Python", "PostGIS"], ORANGE, "PRIVADO", None),
+]
+SMALL = []
+BUILDING = []
+
+
+# ----------------------------------------------------------------- footer
+def footer():
+    W, H = 1200, 150
+    body = f"""
+<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="{VIOLET2}"/><stop offset="1" stop-color="{CYAN}"/></linearGradient></defs>
+<path fill="url(#w)" fill-opacity=".18" d="M0 70 C 200 30 400 110 600 70 S 1000 30 1200 70 V150 H0Z">
+  <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 70 C 200 30 400 110 600 70 S 1000 30 1200 70 V150 H0Z;M0 80 C 200 110 400 30 600 80 S 1000 110 1200 60 V150 H0Z;M0 70 C 200 30 400 110 600 70 S 1000 30 1200 70 V150 H0Z"/></path>
+<path fill="url(#w)" fill-opacity=".35" d="M0 100 C 250 80 450 130 650 100 S 1000 80 1200 105 V150 H0Z">
+  <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M0 100 C 250 80 450 130 650 100 S 1000 80 1200 105 V150 H0Z;M0 105 C 250 125 450 85 650 108 S 1000 125 1200 95 V150 H0Z;M0 100 C 250 80 450 130 650 100 S 1000 80 1200 105 V150 H0Z"/></path>
+<text x="600" y="34" text-anchor="middle" font-family="{MONO}" font-size="14"><tspan fill="{GREEN}">✓</tspan><tspan fill="{MUTED}">  build passed · </tspan><tspan fill="{TEXT}">obrigado pela visita</tspan><tspan fill="{VIOLET}"> ▌</tspan></text>
+"""
+    save("footer.svg", svg(W, H, body, "Obrigado pela visita"))
+
+
+if __name__ == "__main__":
+    header()
+    for slug, num, cmd, tag in [
+        ("about", "01", "whoami", "SOBRE"),
+        ("wins", "02", "cat conquistas.log", "CONQUISTAS"),
+        ("projects", "03", "ls projetos/ --destaque", "PROJETOS"),
+        ("building", "04", "git checkout em-construcao", "EM CONSTRUÇÃO"),
+        ("stack", "05", "cat stack.json", "TECNOLOGIAS"),
+        ("stats", "06", "git log --stat --all", "ATIVIDADE"),
+        ("contact", "07", "./contato.sh", "CONTATO"),
+    ]:
+        title(slug, num, cmd, tag)
+    about()
+    achievements()
+    for p in PUBLIC:
+        project(*p)
+    for p in SMALL:
+        project(*p, small=True)
+    for p in BUILDING:
+        project(*p)
+    footer()
+    print("ok")
