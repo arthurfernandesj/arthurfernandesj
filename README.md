@@ -17,48 +17,53 @@
   <img src="profile/about-card.svg" width="880" alt="Arthur Fernandes, estudante de Engenharia de Software na UnB e estagiário no Censipam, com atuação em dados geoespaciais, ETL e análise." />
 </p>
 
-## Experiência
+## <img src="profile/title-experience.svg" width="880" alt="Experiência" />
 
-**Estagiário de Engenharia de Software — Censipam / Ministério da Defesa** · dez/2025–atual<br/>
-Automação de extração e integração de dados com Python; análise de dados geoespaciais com PostgreSQL/PostGIS; rotinas ETL, dashboards e ambientes Docker.
-
-**Trainee de Engenharia de Software — Empresa Júnior de Computação (CJR)** · jun/2025–ago/2025<br/>
-Desenvolvimento full-stack com Next.js, NestJS, React, Tailwind CSS, Prisma e SQLite.
-
-**Bolsista de Engenharia de Software — Finatec** · abr/2024–nov/2024<br/>
-Desenvolvimento front-end em Angular para funcionalidades do aplicativo da UnBTV e correção de bugs.
-
-**Monitor acadêmico — Universidade de Brasília** · 2023–2025<br/>
-Monitoria de Algoritmos, Cálculo I e Matemática Discreta.
+<p align="center">
+  <img src="profile/experience-card.svg" width="880" alt="Experiências no Censipam, CJR, Finatec e como monitor acadêmico na UnB" />
+</p>
 
 ## <img src="profile/title-projects.svg" width="880" alt="Projetos" />
 
-### Plataforma de Simulação de Incidentes Críticos — Censipam
-
-Sistema de missão crítica para simulações em tempo real e gerenciamento de cenários de contingência. Atuação em arquitetura de software, consistência de dados e treinamento operacional.
-
-### Sistema de Atividades Operacionais — Demo
-
-Aplicação web para registro e acompanhamento de atividades, com filtros, dashboards e geração de relatórios.
+<p align="center">
+  <img src="profile/projects-card.svg" width="880" alt="Plataforma de Simulação de Incidentes Críticos e Sistema de Atividades Operacionais do Censipam" />
+</p>
 
 ## <img src="profile/title-stack.svg" width="880" alt="Tecnologias e interesses" />
 
-**Linguagens:** Python · SQL · JavaScript · TypeScript · PHP<br/>
-**Dados e geoespacial:** ETL · PostgreSQL · PostGIS · análise de dados · sensoriamento remoto<br/>
-**Back-end:** NestJS · Prisma · Flask · PHP · MySQL · SQLite<br/>
-**Front-end:** Angular · Next.js · React · Tailwind CSS · Bootstrap<br/>
-**Ferramentas e métodos:** Git · GitHub · GitLab · Docker · Postman · Scrum · Kanban
+<p align="center">
+  <img src="profile/stack-card.svg" width="880" alt="Linguagens, tecnologias de dados e geoespaciais, back-end, front-end, ferramentas e métodos" />
+</p>
+
+## <img src="profile/title-stats.svg" width="880" alt="Atividade no GitHub" />
+
+<p align="center">
+  <img src="profile/stats.svg" width="880" alt="Estatísticas de contribuições e repositórios do GitHub" />
+</p>
+<p align="center">
+  <img src="profile/langs.svg" width="880" alt="Linguagens mais usadas nos repositórios" />
+</p>
+<p align="center">
+  <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano" />
+</p>
+<p align="center">
+  <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições diárias no último ano em visualização 3D" />
+</p>
 
 ## <img src="profile/title-contact.svg" width="880" alt="Contato" />
 
 <div align="center">
 
-<p><em>Entre em contato para conversar sobre tecnologia, dados e projetos.</em></p>
+<p align="center">
+  <img src="profile/contact-card.svg" width="880" alt="Entre em contato com Arthur Fernandes por e-mail, LinkedIn, currículo ou GitHub" />
+</p>
 
-<a href="mailto:arthurfsjesus@gmail.com">E-mail</a> ·
-<a href="https://www.linkedin.com/in/arthur-fernandes-dev">LinkedIn</a> ·
-<a href="Curriculo_Arthur_Fernandes.pdf">Currículo (PDF)</a> ·
-<a href="https://github.com/arthurfernandesj">GitHub</a>
+<p align="center">
+  <a href="mailto:arthurfsjesus@gmail.com">E-mail</a> ·
+  <a href="https://www.linkedin.com/in/arthur-fernandes-dev">LinkedIn</a> ·
+  <a href="Curriculo_Arthur_Fernandes.pdf">Currículo (PDF)</a> ·
+  <a href="https://github.com/arthurfernandesj">GitHub</a>
+</p>
 
 <br/><br/>
 

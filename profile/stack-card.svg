@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 338" width="880" height="338" role="img">
+<title>Tecnologias e ferramentas de Arthur Fernandes</title>
+<rect x=".5" y=".5" width="879" height="337" rx="12" fill="#11131b" stroke="#23273a"/>
+<path d="M10 24 V10 H24 M856 10 H870 V24 M10 314 V328 H24 M856 328 H870 V314" fill="none" stroke="#23273a" stroke-width="1.5"/>
+<rect x="18" y="18" width="844" height="53" rx="9" fill="#151826" stroke="#23273a"/>
+<text x="34" y="40" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#22d3ee" text-anchor="start" letter-spacing="1.7">LINGUAGENS</text>
+<text x="34" y="60" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" font-weight="400" fill="#e6e7ee" text-anchor="start" >Python · SQL · JavaScript · TypeScript · PHP · HTML · CSS</text>
+<rect x="18" y="79" width="844" height="53" rx="9" fill="#151826" stroke="#23273a"/>
+<text x="34" y="101" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="1.7">DADOS E GEOESPACIAL</text>
+<text x="34" y="121" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" font-weight="400" fill="#e6e7ee" text-anchor="start" >ETL · PostgreSQL · PostGIS · análise de dados · sensoriamento remoto · dashboards</text>
+<rect x="18" y="140" width="844" height="53" rx="9" fill="#151826" stroke="#23273a"/>
+<text x="34" y="162" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="start" letter-spacing="1.7">BACK-END E BANCO DE DADOS</text>
+<text x="34" y="182" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" font-weight="400" fill="#e6e7ee" text-anchor="start" >NestJS · Prisma ORM · Flask · MySQL · SQLite</text>
+<rect x="18" y="201" width="844" height="53" rx="9" fill="#151826" stroke="#23273a"/>
+<text x="34" y="223" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#f472b6" text-anchor="start" letter-spacing="1.7">FRONT-END</text>
+<text x="34" y="243" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" font-weight="400" fill="#e6e7ee" text-anchor="start" >Angular · Next.js · React · Tailwind CSS · Bootstrap</text>
+<rect x="18" y="262" width="844" height="53" rx="9" fill="#151826" stroke="#23273a"/>
+<text x="34" y="284" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#fb923c" text-anchor="start" letter-spacing="1.7">FERRAMENTAS E MÉTODOS</text>
+<text x="34" y="304" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" font-weight="400" fill="#e6e7ee" text-anchor="start" >Git · GitHub · GitLab · Docker · Postman · Scrum · Kanban</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 256" width="880" height="256" role="img">
+<title>Projetos de software de Arthur Fernandes</title>
+<rect x="0.5" y=".5" width="429.0" height="255" rx="12" fill="#11131b" stroke="#23273a"/>
+<rect x="0.0" y="0" width="430.0" height="4" rx="2" fill="#22d3ee"/>
+<text x="24.0" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="start" letter-spacing="2">CENSIPAM</text>
+<text x="24.0" y="68" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#e6e7ee" text-anchor="start" >Plataforma de Simulação de</text>
+<text x="24.0" y="93" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#e6e7ee" text-anchor="start" >Incidentes Críticos</text>
+<text x="24.0" y="126" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >Sistema de missão crítica para simulações em</text>
+<text x="24.0" y="148" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >tempo real e gerenciamento de cenários complexos</text>
+<text x="24.0" y="170" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >de contingência. Atuação em arquitetura de</text>
+<text x="24.0" y="192" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >software, consistência de dados e treinamento</text>
+<text x="24.0" y="214" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >operacional.</text>
+<rect x="450.5" y=".5" width="429.0" height="255" rx="12" fill="#11131b" stroke="#23273a"/>
+<rect x="450.0" y="0" width="430.0" height="4" rx="2" fill="#a78bfa"/>
+<text x="474.0" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="2">DEMO</text>
+<text x="474.0" y="68" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#e6e7ee" text-anchor="start" >Sistema de Atividades Operacionais</text>
+<text x="474.0" y="126" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >Aplicação web para registrar e acompanhar</text>
+<text x="474.0" y="148" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >atividades da Diretoria Operacional do Censipam,</text>
+<text x="474.0" y="170" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >com filtros por coordenação, natureza e mês,</text>
+<text x="474.0" y="192" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#b9bccb" text-anchor="start" >dashboards e geração de relatórios.</text>
+</svg>

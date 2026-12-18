@@ -337,7 +337,46 @@ def render(d):
     (OUT / "heatmap-3d.svg").write_text(heatmap_3d(d), encoding="utf-8")
 
 
+def render_placeholder():
+    """Cards vazios até a primeira coleta autenticada da conta correta."""
+    W, H = 880, 170
+    tiles = [("CONTRIBUIÇÕES", VIOLET), ("COMMITS", CYAN),
+             ("NO ÚLTIMO ANO", GREEN), ("REPOSITÓRIOS", "#f472b6")]
+    out = []
+    for i, (label, color) in enumerate(tiles):
+        x = i * 225
+        out.append(f'<rect x="{x+.5}" y=".5" width="204" height="169" rx="12" fill="{PANEL}" stroke="{BORDER}"/>')
+        out.append(f'<rect x="{x+20}" y="22" width="26" height="4" rx="2" fill="{color}"/>')
+        out.append(text(x+20, 92, "—", 46, TEXT, SANS, 800))
+        out.append(text(x+20, 124, label, 11.5, color, MONO, 700, "start", 'letter-spacing="2"'))
+        out.append(text(x+20, 145, "aguardando atualização", 12.5, MUTED, MONO))
+    (OUT / "stats.svg").write_text(svg(W, H, "\n".join(out), "Estatísticas aguardando a primeira atualização da conta"), encoding="utf-8")
+
+    W, H = 880, 150
+    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+           text(24, 38, "LINGUAGENS MAIS USADAS", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
+           text(W-24, 38, "serão calculadas nos repositórios de Arthur Fernandes", 11.5, MUTED, MONO, 400, "end"),
+           text(24, 96, "Os dados aparecem após a primeira execução do workflow de estatísticas.", 14, TEXT)]
+    (OUT / "langs.svg").write_text(svg(W, H, "\n".join(out), "Linguagens aguardando a primeira atualização da conta"), encoding="utf-8")
+
+    W, H = 880, 200
+    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+           text(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
+           text(24, 94, "O calendário será preenchido após a primeira execução do workflow de estatísticas.", 14, TEXT)]
+    (OUT / "heatmap.svg").write_text(svg(W, H, "\n".join(out), "Calendário aguardando a primeira atualização da conta"), encoding="utf-8")
+
+    W, H = 880, 350
+    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+           text(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO · 3D", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
+           text(24, 94, "A visualização 3D será gerada junto com o calendário de contribuições.", 14, TEXT)]
+    (OUT / "heatmap-3d.svg").write_text(svg(W, H, "\n".join(out), "Visualização 3D aguardando a primeira atualização da conta"), encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--placeholder":
+        render_placeholder()
+        print("cards placeholders prontos; a coleta autenticada os substituirá")
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[1] == "--mock":
         data = json.loads(Path(sys.argv[2]).read_text())
     else:

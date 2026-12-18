@@ -179,6 +179,114 @@ def about():
     save("about-card.svg", svg(W, H, "\n".join(out), "Sobre Arthur Fernandes Silva de Jesus"))
 
 
+def experience_card():
+    W, row_h, gap = 880, 116, 10
+    entries = [
+        ("Estagiário de Engenharia de Software", "Censipam · Ministério da Defesa", "dez/2025 — atual",
+         "Automação de extração e integração de dados com Python; análise geoespacial em PostgreSQL/PostGIS; ETL, dashboards e ambientes Docker.", CYAN),
+        ("Trainee de Engenharia de Software", "Empresa Júnior de Computação · CJR", "jun/2025 — ago/2025",
+         "Desenvolvimento full-stack com Next.js, NestJS, React, Tailwind CSS, Prisma ORM e SQLite; colaboração com Git e métodos ágeis.", VIOLET),
+        ("Bolsista de Engenharia de Software", "Finatec · aplicativo UnBTV", "abr/2024 — nov/2024",
+         "Implementação de funcionalidades front-end com Angular e correção de bugs para melhorar estabilidade e desempenho.", GREEN),
+        ("Monitor acadêmico", "Universidade de Brasília · UnB", "2023 — 2025",
+         "Apoio em Algoritmos, Cálculo I e Matemática Discreta, com resolução de exercícios e esclarecimento de conceitos.", ORANGE),
+    ]
+    H = 24 + len(entries) * row_h + (len(entries) - 1) * gap
+    out = []
+    for i, (role, org, period, desc, color) in enumerate(entries):
+        y = 12 + i * (row_h + gap)
+        out.append(f'<rect x=".5" y="{y+.5}" width="{W-1}" height="{row_h-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>')
+        out.append(f'<rect x="1" y="{y+16}" width="4" height="{row_h-32}" rx="2" fill="{color}"/>')
+        out.append(text(24, y+32, role, 17, TEXT, SANS, 700))
+        out.append(text(W-24, y+30, period, 12, color, MONO, 600, "end"))
+        out.append(text(24, y+54, org, 12, MUTED, MONO, 500))
+        words, lines, current = desc.split(), [], ""
+        for word in words:
+            candidate = (current + " " + word).strip()
+            if len(candidate) > 115 and current:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+        for j, line in enumerate(lines[:2]):
+            out.append(text(24, y+81+j*18, line, 13, "#b9bccb"))
+    save("experience-card.svg", svg(W, H, "\n".join(out), "Experiência profissional e acadêmica de Arthur Fernandes"))
+
+
+def projects_card():
+    W, H, gap = 880, 256, 20
+    cw = (W - gap) / 2
+    projects = [
+        ("CENSIPAM", "Plataforma de Simulação de Incidentes Críticos",
+         "Sistema de missão crítica para simulações em tempo real e gerenciamento de cenários complexos de contingência. Atuação em arquitetura de software, consistência de dados e treinamento operacional.", CYAN),
+        ("DEMO", "Sistema de Atividades Operacionais",
+         "Aplicação web para registrar e acompanhar atividades da Diretoria Operacional do Censipam, com filtros por coordenação, natureza e mês, dashboards e geração de relatórios.", VIOLET),
+    ]
+    out = []
+    for i, (label, name, desc, color) in enumerate(projects):
+        x = i * (cw + gap)
+        out.append(f'<rect x="{x+.5}" y=".5" width="{cw-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>')
+        out.append(f'<rect x="{x}" y="0" width="{cw}" height="4" rx="2" fill="{color}"/>')
+        out.append(text(x+24, 34, label, 11, color, MONO, 700, "start", 'letter-spacing="2"'))
+        words, lines, current = name.split(), [], ""
+        for word in words:
+            candidate = (current + " " + word).strip()
+            if len(candidate) > 34 and current:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+        for j, line in enumerate(lines[:2]):
+            out.append(text(x+24, 68+j*25, line, 19, TEXT, SANS, 700))
+        words, lines, current = desc.split(), [], ""
+        for word in words:
+            candidate = (current + " " + word).strip()
+            if len(candidate) > 48 and current:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+        base_y = 126 if len(lines) > 2 else 112
+        for j, line in enumerate(lines[:5]):
+            out.append(text(x+24, base_y+j*22, line, 13, "#b9bccb"))
+    save("projects-card.svg", svg(W, H, "\n".join(out), "Projetos de software de Arthur Fernandes"))
+
+
+def stack_card():
+    W, H = 880, 338
+    groups = [
+        ("LINGUAGENS", "Python · SQL · JavaScript · TypeScript · PHP · HTML · CSS", CYAN),
+        ("DADOS E GEOESPACIAL", "ETL · PostgreSQL · PostGIS · análise de dados · sensoriamento remoto · dashboards", VIOLET),
+        ("BACK-END E BANCO DE DADOS", "NestJS · Prisma ORM · Flask · MySQL · SQLite", GREEN),
+        ("FRONT-END", "Angular · Next.js · React · Tailwind CSS · Bootstrap", PINK),
+        ("FERRAMENTAS E MÉTODOS", "Git · GitHub · GitLab · Docker · Postman · Scrum · Kanban", ORANGE),
+    ]
+    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>', corners(W, H)]
+    row_h, gap, top = 53, 8, 18
+    for i, (label, items, color) in enumerate(groups):
+        y = top + i * (row_h + gap)
+        out.append(f'<rect x="18" y="{y}" width="{W-36}" height="{row_h}" rx="9" fill="{PANEL2}" stroke="{BORDER}"/>')
+        out.append(text(34, y+22, label, 10.5, color, MONO, 700, "start", 'letter-spacing="1.7"'))
+        out.append(text(34, y+42, items, 13, TEXT, MONO, 400))
+    save("stack-card.svg", svg(W, H, "\n".join(out), "Tecnologias e ferramentas de Arthur Fernandes"))
+
+
+def contact_card():
+    W, H = 880, 118
+    body = f'''<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>
+<rect x="1" y="18" width="4" height="82" rx="2" fill="{VIOLET}"/>
+{text(28, 43, "Entre em contato para conversar sobre tecnologia, dados e projetos.", 16, TEXT, SANS, 600)}
+{text(28, 82, "arthurfsjesus@gmail.com", 13, CYAN, MONO, 600)}
+{text(852, 82, "LINKEDIN  ·  CURRÍCULO  ·  GITHUB", 11, MUTED, MONO, 600, "end", 'letter-spacing="1.5"')}'''
+    save("contact-card.svg", svg(W, H, body, "Contato de Arthur Fernandes"))
+
+
 # ----------------------------------------------------------------- footer
 def footer():
     W, H = 1200, 150
@@ -197,11 +305,17 @@ if __name__ == "__main__":
     header()
     for slug, num, cmd, tag in [
         ("about", "01", "whoami", "SOBRE"),
-        ("projects", "02", "ls projetos/ --destaque", "PROJETOS"),
-        ("stack", "03", "cat stack.json", "TECNOLOGIAS"),
-        ("contact", "04", "./contato.sh", "CONTATO"),
+        ("experience", "02", "cat experiencia.log", "EXPERIÊNCIA"),
+        ("projects", "03", "ls projetos/ --destaque", "PROJETOS"),
+        ("stack", "04", "cat stack.json", "TECNOLOGIAS"),
+        ("stats", "05", "git log --stat --all", "ATIVIDADE"),
+        ("contact", "06", "./contato.sh", "CONTATO"),
     ]:
         title(slug, num, cmd, tag)
     about()
+    experience_card()
+    projects_card()
+    stack_card()
+    contact_card()
     footer()
     print("ok")
