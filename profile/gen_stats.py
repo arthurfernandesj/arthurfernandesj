@@ -1,6 +1,6 @@
-"""Gera os cards de atividade com dados reais da conta (inclui repositórios privados).
+"""Gera os cards de atividade com dados públicos ou privados da conta do GitHub.
 
-Requer GH_TOKEN: token pessoal (classic) com escopos `repo` e `read:user`.
+GH_TOKEN pode ser um token pessoal. Sem acesso `read:user`, a API retorna os dados públicos.
 """
 import json
 import os
@@ -13,6 +13,7 @@ from theme import BORDER, CYAN, GREEN, MONO, MUTED, PANEL, SANS, TEXT, VIOLET, s
 
 OUT = Path(__file__).parent
 USER = os.environ.get("GH_USER", "arthurfernandesj")
+INCLUDE_PRIVATE = os.environ.get("GH_INCLUDE_PRIVATE", "false").lower() == "true"
 
 # Forks em que programei de verdade (contam como projeto meu)
 INCLUDE_FORKS = set()
@@ -116,9 +117,9 @@ def stats_card(d):
     W, H = 880, 170
     tiles = [
         (fmt(d["total"]), "CONTRIBUIÇÕES", f"desde {d['since']}", VIOLET),
-        (fmt(d["commits"]), "COMMITS", "inclui privados", CYAN),
+        (fmt(d["commits"]), "COMMITS", "inclui privados" if INCLUDE_PRIVATE else "atividade pública", CYAN),
         (fmt(d["last_year"]), "NO ÚLTIMO ANO", "contribuições", GREEN),
-        (fmt(d["repos"]), "REPOSITÓRIOS", "públicos e privados", "#f472b6"),
+        (fmt(d["repos"]), "REPOSITÓRIOS", "públicos e privados" if INCLUDE_PRIVATE else "repositórios públicos", "#f472b6"),
     ]
     tw, gap = 205, 20
     out = []
@@ -144,7 +145,7 @@ def langs_card(d, limit=7):
         langs = langs + [["Outras", "#3b4058", rest]]
     out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
            text(24, 38, "LINGUAGENS MAIS USADAS", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
-           text(W - 24, 38, "média entre os projetos · inclui privados", 11.5, MUTED, MONO, 400, "end"),
+           text(W - 24, 38, "média entre os projetos · " + ("inclui privados" if INCLUDE_PRIVATE else "públicos"), 11.5, MUTED, MONO, 400, "end"),
            f'<clipPath id="bar"><rect x="24" y="54" width="{W-48}" height="12" rx="6"/></clipPath>',
            f'<rect x="24" y="54" width="{W-48}" height="12" rx="6" fill="#1b1f2e"/>']
     x, bw = 24.0, W - 48
